@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your print jobs — Registro</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <a href="/user-dashboard.html" class="brand"><span data-regmark></span> Registro</a>
+    <div class="topbar-right">
+      <span class="mono" id="who" style="font-size:13px; color:var(--ink-soft);"></span>
+      <button class="btn-ghost btn-small" id="logout-btn">Log out</button>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <span class="eyebrow">New job</span>
+    <h1>Send documents to print</h1>
+    <p>Upload one or more PDFs, pick your options, and pay by scanning the QR code that appears.</p>
+
+    <div class="card" style="margin-bottom:40px;">
+      <div id="upload-alert"></div>
+      <form id="upload-form">
+        <label>Print shop</label>
+        <select id="printshop_id" required></select>
+
+        <label>PDF file(s)</label>
+        <div class="dropzone" id="dropzone">
+          <div>Click to choose one or more PDFs, or drag them here</div>
+        </div>
+        <input type="file" id="file-input" accept="application/pdf" multiple style="display:none;" />
+        <div id="file-list" style="margin-top:10px;"></div>
+        <div class="field-hint" id="file-summary"></div>
+
+        <label>Copies</label>
+        <input type="number" id="copies" value="1" min="1" max="500" required />
+        <div class="field-hint">Applies to every file in this order.</div>
+
+        <label>Color</label>
+        <div class="option-grid" id="color-options">
+          <label class="option-tile selected" data-value="bw">
+            <input type="radio" name="color_mode" value="bw" checked /> Black &amp; white
+          </label>
+          <label class="option-tile" data-value="color">
+            <input type="radio" name="color_mode" value="color" /> Color
+          </label>
+        </div>
+
+        <label>Sides</label>
+        <div class="option-grid" id="sides-options">
+          <label class="option-tile selected" data-value="single">
+            <input type="radio" name="sides" value="single" checked /> Single-sided
+          </label>
+          <label class="option-tile" data-value="double">
+            <input type="radio" name="sides" value="double" /> Double-sided
+          </label>
+        </div>
+
+        <button type="submit" class="btn-block" id="submit-btn">Upload &amp; get payment QR</button>
+      </form>
+    </div>
+
+    <div class="section-head">
+      <h2 style="margin:0;">Your orders</h2>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+
+  <!-- QR payment modal -->
+  <div class="modal-backdrop" id="qr-modal" style="display:none;">
+    <div class="modal">
+      <span class="eyebrow">Order <span id="modal-order-token" class="mono"></span></span>
+      <h2>Scan to pay</h2>
+      <div class="amount-big" id="modal-amount"></div>
+      <a id="modal-pay-link" class="btn btn-block" href="#" target="_blank" rel="noopener">Pay now</a>
+      <div id="modal-pay-hint" style="font-size:12px; color:var(--ink-soft); margin-top:8px;"></div>
+      <div id="modal-qr-wrap">
+        <p style="margin: 18px 0 0; font-size:12px; text-align:center; color:var(--ink-soft);">Or scan with another phone</p>
+        <img class="qr" id="modal-qr" src="" alt="Payment QR code" />
+      </div>
+      <div id="modal-status" style="font-size:13px; color:var(--ink-soft); margin: 4px 0 6px;"></div>
+      <div id="modal-placeholder-notice"></div>
+      <button class="btn-block" id="modal-paid-btn">I've paid</button>
+      <button class="btn-ghost btn-block" id="modal-close-btn" style="margin-top:8px;">Close</button>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/user-dashboard.js"></script>
+</body>
+</html>

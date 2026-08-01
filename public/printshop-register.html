@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register your print shop — Registro</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="centered-shell">
+    <div style="max-width: 420px; width: 100%;">
+      <a href="/" class="brand" style="justify-content:center; margin-bottom:24px;">
+        <span data-regmark></span> Registro
+      </a>
+      <div class="card">
+        <span class="eyebrow">Print shop</span>
+        <h2>Register your shop</h2>
+        <div id="alert-box"></div>
+        <form id="register-form">
+          <label for="shop_name">Shop name</label>
+          <input type="text" id="shop_name" required placeholder="e.g. Sundar Xerox &amp; Printing" />
+
+          <label for="name">Owner / contact name</label>
+          <input type="text" id="name" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" minlength="6" required />
+
+          <label for="upi_id">UPI ID (reference only)</label>
+          <input type="text" id="upi_id" placeholder="e.g. yourshop@okhdfcbank" />
+          <div class="field-hint">Optional — for your own records. Payments are actually collected automatically through Razorpay, into the account configured on the server (see the README).</div>
+
+          <label for="rate_bw">Price per sheet — Black &amp; White (₹)</label>
+          <input type="number" id="rate_bw" value="2" min="0" step="0.5" required />
+
+          <label for="rate_color">Price per sheet — Color (₹)</label>
+          <input type="number" id="rate_color" value="8" min="0" step="0.5" required />
+
+          <button type="submit" class="btn-block">Create shop account</button>
+        </form>
+        <p style="margin-top:18px; font-size:13px; text-align:center;">
+          Already registered? <a href="/printshop-login.html">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('alert-box');
+      alertBox.innerHTML = '';
+      try {
+        const data = await api('/auth/register', {
+          method: 'POST',
+          body: {
+            role: 'printshop',
+            shop_name: document.getElementById('shop_name').value.trim(),
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value,
+            upi_id: document.getElementById('upi_id').value.trim(),
+            rate_bw: document.getElementById('rate_bw').value,
+            rate_color: document.getElementById('rate_color').value
+          }
+        });
+        Auth.save(data.token, data.role, data.name);
+        window.location.href = '/printshop-dashboard.html';
+      } catch (err) {
+        showAlert(alertBox, err.message);
+      }
+    });
+  </script>
+</body>
+</html>

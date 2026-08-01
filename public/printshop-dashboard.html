@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop dashboard — Registro</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <a href="/printshop-dashboard.html" class="brand"><span data-regmark></span> Registro</a>
+    <div class="topbar-right">
+      <span class="mono" id="who" style="font-size:13px; color:var(--ink-soft);"></span>
+      <button class="btn-ghost btn-small" id="settings-toggle">Shop settings</button>
+      <button class="btn-ghost btn-small" id="logout-btn">Log out</button>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <div class="card" id="settings-panel" style="display:none; margin-bottom:32px;">
+      <span class="eyebrow">Shop settings</span>
+      <h2>Payment &amp; pricing</h2>
+      <div id="settings-alert"></div>
+      <form id="settings-form">
+        <label for="shop_name">Shop name</label>
+        <input type="text" id="shop_name" required />
+
+        <label for="upi_id">UPI ID (reference only)</label>
+        <input type="text" id="upi_id" placeholder="e.g. yourshop@okhdfcbank" />
+        <div class="field-hint">Optional, for your own records. Payments are collected automatically through the platform's Razorpay account, not this UPI ID directly — see the README for how payouts work.</div>
+
+        <label for="rate_bw">Price per sheet — Black &amp; white (₹)</label>
+        <input type="number" id="rate_bw" min="0" step="0.5" required />
+
+        <label for="rate_color">Price per sheet — Color (₹)</label>
+        <input type="number" id="rate_color" min="0" step="0.5" required />
+
+        <button type="submit" class="btn-block">Save settings</button>
+      </form>
+    </div>
+
+    <div class="section-head">
+      <h1 style="margin:0;">Incoming jobs</h1>
+      <button class="btn-ghost btn-small" id="refresh-btn">Refresh</button>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/printshop-dashboard.js"></script>
+</body>
+</html>

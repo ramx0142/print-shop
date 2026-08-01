@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print shop login — Registro</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="centered-shell">
+    <div style="max-width: 380px; width: 100%;">
+      <a href="/" class="brand" style="justify-content:center; margin-bottom:24px;">
+        <span data-regmark></span> Registro
+      </a>
+      <div class="card">
+        <span class="eyebrow">Print shop</span>
+        <h2>Log in</h2>
+        <div id="alert-box"></div>
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input type="email" id="email" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+
+          <button type="submit" class="btn-block">Log in</button>
+        </form>
+        <p style="margin-top:18px; font-size:13px; text-align:center;">
+          New shop? <a href="/printshop-register.html">Register your print shop</a>
+        </p>
+      </div>
+      <p style="text-align:center; margin-top:16px; font-size:13px;">
+        <a href="/user-login.html">Log in as a customer instead →</a>
+      </p>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('alert-box');
+      alertBox.innerHTML = '';
+      try {
+        const data = await api('/auth/login', {
+          method: 'POST',
+          body: {
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value,
+            role: 'printshop'
+          }
+        });
+        Auth.save(data.token, data.role, data.name);
+        window.location.href = '/printshop-dashboard.html';
+      } catch (err) {
+        showAlert(alertBox, err.message);
+      }
+    });
+  </script>
+</body>
+</html>
